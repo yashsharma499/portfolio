@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
     key: "ai",
     title: "AI Engineering",
     blurb: "Agentic systems that ship to production — grounded, governed, cost-routed.",
-    items: ["RAG", "LangGraph", "LangChain", "MCP", "Claude API", "OpenAI", "Groq", "Gemini", "Pinecone", "Prompt Engineering", "Multi-Agent Workflows", "Whisper", "YOLOv8 / OpenCV"],
+    items: ["RAG", "LangGraph", "LangChain", "MCP", "Claude API", "OpenAI", "Groq", "Gemini", "Pinecone", "Prompt Engineering", "Multi-Agent Workflows", "Voice Agents (LiveKit)", "OpenAI Realtime", "Whisper", "YOLOv8 / OpenCV"],
     size: "lg",
   },
   {
@@ -63,5 +63,5 @@ export const marqueeSkills = [
   "Next.js", "React", "TypeScript", "Python", "FastAPI", "LangGraph", "RAG", "MCP",
   "PostgreSQL", "Supabase", "Claude", "OpenAI", "Node.js", "Tailwind", "GSAP",
   "n8n", "Docker", "WebSockets", "MongoDB", "Pinecone", "Expo",
-  "Whisper", "YOLOv8", "SEO", "GEO", "Meta Ads", "Figma",
+  "LiveKit", "Whisper", "YOLOv8", "SEO", "GEO", "Meta Ads", "Figma",
 ];

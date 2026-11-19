@@ -26,6 +26,14 @@ export const personalProjects: PersonalProject[] = [
     accent: "#0e7490",
   },
   {
+    title: "AI Voice Receptionist",
+    description:
+      "Real-time voice agent for a hospital front desk: a LiveKit Agents worker running OpenAI's Realtime speech-to-speech model, with background noise cancellation, a greet-first flow and a rule against giving medical advice.",
+    stack: ["Node.js", "LiveKit Agents", "OpenAI Realtime API"],
+    github: "https://github.com/yashsharma499/voice-agent",
+    accent: "#2563eb",
+  },
+  {
     title: "AI Interview Scheduler",
     description:
       "Multi-agent scheduling system: LangGraph stateful workflows, LLM intent classification, tool-based execution and a real-time agent observability dashboard.",
