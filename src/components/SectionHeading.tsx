@@ -1,7 +1,7 @@
 import TextReveal from "@/components/TextReveal";
 
 type Props = {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string;
   description?: string;
@@ -11,7 +11,8 @@ export default function SectionHeading({ index, eyebrow, title, description }: P
   return (
     <div className="mb-10 sm:mb-14">
       <p className="mb-3 font-mono text-[11px] tracking-[0.2em] text-accent uppercase sm:text-xs sm:tracking-[0.3em]">
-        <span className="text-subtle-foreground">{index} /</span> {eyebrow}
+        {index && <span className="text-subtle-foreground">{index} / </span>}
+        {eyebrow}
       </p>
       <TextReveal as="h2" split="words" className="font-display text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl">
         {title}

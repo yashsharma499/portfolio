@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,9 @@ import { caseStudies, companyIntro } from "@/data/company-work";
 import Reveal from "@/components/Reveal";
 import TextReveal from "@/components/TextReveal";
 import SpotlightCard from "@/components/SpotlightCard";
+import CountUp from "@/components/CountUp";
+import GrowthBars from "@/components/GrowthBars";
+import Emphasis from "@/components/Emphasis";
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
@@ -33,7 +37,7 @@ function Block({ label, items, accent }: { label: string; items: string[]; accen
       <div className="mb-10 sm:mb-14">
         <h2 className="font-display mb-5 text-xl font-semibold tracking-tight sm:mb-6 sm:text-3xl">
           <span className="mr-3 font-mono text-sm align-middle" style={{ color: accent }}>
-            //
+            {"//"}
           </span>
           {label}
         </h2>
@@ -46,6 +50,40 @@ function Block({ label, items, accent }: { label: string; items: string[]; accen
           ))}
         </ul>
       </div>
+    </Reveal>
+  );
+}
+
+/** a glass pane carrying a trace of the case study's own colour */
+const accentPane = (accent: string) =>
+  ({
+    "--glass-tint": `${accent}0d`,
+    "--glass-hairline": `0 0 0 1px ${accent}2e`,
+  }) as CSSProperties;
+
+/** The outcome is the point of the page, so it gets a pane rather than a list. */
+function Impact({ items, accent }: { items: string[]; accent: string }) {
+  if (!items.length) return null;
+  return (
+    <Reveal>
+      <section className="glass mb-10 rounded-3xl p-6 sm:mb-14 sm:p-9" style={accentPane(accent)}>
+        <h2 className="font-display mb-5 text-xl font-semibold tracking-tight sm:mb-6 sm:text-3xl">
+          <span className="mr-3 font-mono text-sm align-middle" style={{ color: accent }}>
+            {"//"}
+          </span>
+          Impact
+        </h2>
+        <ul className="space-y-4">
+          {items.map((item) => (
+            <li key={item} className="flex gap-3 leading-relaxed text-muted-foreground sm:text-lg">
+              <Check size={20} className="mt-1 shrink-0" style={{ color: accent }} aria-hidden />
+              <span>
+                <Emphasis text={item} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </Reveal>
   );
 }
@@ -96,7 +134,7 @@ export default async function CaseStudyPage({
               <Reveal key={s.label}>
                 <SpotlightCard className="p-4 text-center">
                   <p className="font-display text-2xl font-bold tabular-nums sm:text-3xl" style={{ color: cs.accent }}>
-                    {s.value}
+                    <CountUp text={s.value} delay={0.3} />
                   </p>
                   <p className="mt-1 font-mono text-[10px] text-subtle-foreground uppercase tracking-wider">
                     {s.label}
@@ -117,10 +155,21 @@ export default async function CaseStudyPage({
           </div>
         </Reveal>
 
+        {cs.growth && (
+          <Reveal>
+            <section className="glass mb-14 rounded-3xl p-6 sm:p-9" style={accentPane(cs.accent)}>
+              <GrowthBars growth={cs.growth} accent={cs.accent} title={cs.growth.title} replay />
+              <p className="mt-7 border-t border-border-soft pt-4 font-mono text-[11px] leading-relaxed text-subtle-foreground">
+                {cs.growth.source}
+              </p>
+            </section>
+          </Reveal>
+        )}
+
         <Block label="What I built" items={cs.built} accent={cs.accent} />
         <Block label="Architecture highlights" items={cs.architecture} accent={cs.accent} />
         <Block label="The AI layer" items={cs.ai} accent={cs.accent} />
-        <Block label="Impact" items={cs.impact} accent={cs.accent} />
+        <Impact items={cs.impact} accent={cs.accent} />
 
         <Reveal>
           <div className="mb-16 flex flex-wrap gap-2">

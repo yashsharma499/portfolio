@@ -15,20 +15,12 @@ export const profile = {
     github: "https://github.com/yashsharma499",
     linkedin: "https://www.linkedin.com/in/yashkumar-sharma/",
   },
+  /** `**double asterisks**` mark what to emphasise */
   about: [
-    "I digitised an entire company. At Hagerstone International — a design & build firm running 44 project sites across India — I designed, built and shipped eight production systems that now handle the company's procurement, finance, labour payments, hiring and analytics.",
-    "The results are concrete: ₹11.5 Cr of procurement processed through an anti-corruption purchase pipeline, ₹1.96 Cr of payments disbursed with a full audit trail, 837 suppliers under management, and 75 employees running their daily work across 44 project sites. All of it behind one login, on one platform.",
-    "The work goes beyond the ERP: a self-hosted WhatsApp gateway (Plumbline) that replaced the paid messaging vendor, a computer-vision agent that reads 2D architectural plans into bills of quantities, and the company website rebuilt for search and AI search — 41 to 509 pages, with organic clicks up 4.8× in three months — plus Meta Ads lead automation feeding scored leads straight into the CRM.",
-    "My rule for AI in business: it proposes, a named human disposes. An LLM never releases money. That principle — plus ruthless cost engineering — is why these systems run daily operations, not demos.",
-  ],
-  /** headline numbers — live figures from the production database */
-  delivered: [
-    { value: 11.5, prefix: "₹", suffix: " Cr", decimals: 1, label: "procurement value processed" },
-    { value: 1.96, prefix: "₹", suffix: " Cr", decimals: 2, label: "payments disbursed through the system" },
-    { value: 75, prefix: "", suffix: "", decimals: 0, label: "employees using the platform daily" },
-    { value: 837, prefix: "", suffix: "", decimals: 0, label: "suppliers onboarded & managed" },
-    { value: 486, prefix: "", suffix: "", decimals: 0, label: "purchase requisitions processed" },
-    { value: 44, prefix: "", suffix: "", decimals: 0, label: "project sites running on the systems" },
+    "I digitised an entire company. At Hagerstone International — a design & build firm running 44 project sites across India — I designed, built and shipped **eight production systems** that now handle the company's procurement, finance, labour payments, hiring and analytics.",
+    "The results are concrete: **₹11.5 Cr of procurement** processed through an anti-corruption purchase pipeline, **₹1.96 Cr of payments** disbursed with a full audit trail, **837 suppliers** under management, and **75 employees** running their daily work across **44 project sites**. All of it behind one login, on one platform.",
+    "The work goes beyond the ERP: a **self-hosted WhatsApp gateway** (Plumbline) that replaced the paid messaging vendor, a **computer-vision agent** that reads 2D architectural plans into bills of quantities, and the company website rebuilt for search and AI search — **41 to 509 pages, with organic clicks up 4.8× in three months** — plus Meta Ads lead automation feeding scored leads straight into the CRM.",
+    "My rule for AI in business: **it proposes, a named human disposes**. An LLM never releases money. That principle — plus ruthless cost engineering — is why these systems run daily operations, not demos.",
   ],
   principles: [
     { title: "AI proposes, humans dispose", body: "Every AI decision path ends at a named human. Confidence scores, audit logs, and dry-runs before anything irreversible." },

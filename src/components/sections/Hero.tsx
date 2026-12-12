@@ -1,12 +1,21 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 import { profile } from "@/data/profile";
 import TextReveal from "@/components/TextReveal";
 import MagneticButton from "@/components/MagneticButton";
+import CountUp from "@/components/CountUp";
+
+/** the three figures a visitor should leave with, each opening its case study */
+const proof = [
+  { value: "₹11.5 Cr", label: "procurement governed", href: "/work/cps-procurement" },
+  { value: "8", label: "production systems across 44 sites", href: "/work/hagerstone-hub" },
+  { value: "4.8×", label: "organic search clicks in 3 months", href: "/work/website-seo-geo" },
+];
 
 const MeshGradient = dynamic(
   () => import("@paper-design/shaders-react").then((m) => m.MeshGradient),
@@ -18,7 +27,7 @@ export default function Hero() {
     // min-h-svh, not dvh: on mobile, dvh grows as the URL bar hides mid-scroll,
     // which resizes the hero, reflows everything below it and invalidates the
     // cached ScrollTrigger positions. svh is stable for the whole scroll.
-    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6">
+    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-28">
       {/* soft pastel shader background */}
       <div className="absolute inset-0 opacity-70" aria-hidden>
         {/* The shader defaults to rendering up to 1920*1080*4 px per frame and
@@ -75,17 +84,42 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.5, duration: 0.7 }}
-          className="mt-8 max-w-xl text-base text-muted-foreground sm:text-lg"
+          className="mt-8 max-w-xl text-base text-muted-foreground sm:text-xl"
         >
-          {profile.tagline} Eight production systems governing ₹11.5 Cr of
-          procurement, company finances and payments across 44 project sites.
+          {profile.tagline}
         </motion.p>
+
+        {/* glass-flat: this pane sits over the animated shader, so a real
+            backdrop blur would be recomputed on every frame */}
+        <motion.ul
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.7, duration: 0.7 }}
+          className="glass glass-flat mt-8 grid w-full max-w-2xl grid-cols-3 divide-x divide-border-soft overflow-hidden rounded-3xl"
+        >
+          {proof.map((s) => (
+            <li key={s.label}>
+              <Link
+                href={s.href}
+                data-cursor
+                className="block h-full px-2 py-4 transition-colors duration-300 hover:bg-white/45 sm:px-5 sm:py-5"
+              >
+                <span className="text-gradient block font-display text-xl font-bold tracking-tight sm:text-4xl">
+                  <CountUp text={s.value} delay={2.9} />
+                </span>
+                <span className="mt-1 block text-[10px] leading-snug text-balance text-muted-foreground sm:text-xs">
+                  {s.label}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </motion.ul>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.8, duration: 0.7 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          transition={{ delay: 2.95, duration: 0.7 }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-4"
         >
           <MagneticButton>
             <a

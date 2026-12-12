@@ -1,3 +1,23 @@
+/** One before/after pair, drawn as two bars. */
+export type GrowthMetric = {
+  label: string;
+  /** the period one figure covers, shown small beside the label */
+  window?: string;
+  before: number;
+  after: number;
+  /** print as 13.6K / 179K instead of the full figure */
+  compact?: boolean;
+  multiple: string;
+};
+
+export type Growth = {
+  title: string;
+  beforeLabel: string;
+  afterLabel: string;
+  metrics: GrowthMetric[];
+  source: string;
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -7,10 +27,15 @@ export type CaseStudy = {
   solution: string;
   summary: string;
   stats: { value: string; label: string }[];
+  /** the one figure shown beside the title in the work list; defaults to stats[0] */
+  headline?: { value: string; label: string };
+  /** measured before/after results, drawn as a chart */
+  growth?: Growth;
   problem: string;
   built: string[];
   architecture: string[];
   ai: string[];
+  /** `**double asterisks**` mark the part of each line to emphasise */
   impact: string[];
   stack: string[];
   accent: string;
@@ -68,9 +93,9 @@ export const caseStudies: CaseStudy[] = [
       "AI task scoring always lands on a human head for final say — points are suggestions, not verdicts.",
     ],
     impact: [
-      "One login and one audit trail for the whole company.",
-      "Leadership decisions leave WhatsApp as tracked tasks with owners and deadlines, automatically chased.",
-      "Founders see finance + procurement + execution in one live cockpit instead of five spreadsheets.",
+      "**One login and one audit trail** for the whole company.",
+      "Leadership decisions leave WhatsApp as **tracked tasks with owners and deadlines**, automatically chased.",
+      "Founders see finance + procurement + execution in **one live cockpit** instead of five spreadsheets.",
     ],
     stack: ["React 19", "TypeScript", "Vite", "Tailwind", "Supabase", "Postgres", "Edge Functions", "Claude", "n8n", "React Three Fiber", "WhatsApp API"],
     accent: "#7C3AED",
@@ -110,9 +135,9 @@ export const caseStudies: CaseStudy[] = [
       "BOQ-to-BOM suggestions from Excel/PDF project documents.",
     ],
     impact: [
-      "Every rupee of procurement is traceable from request to reconciled payment.",
-      "Fresh suppliers get a structural seat at the table — rates stay honest without anyone policing.",
-      "4,200+ audit entries and counting; disputes end at the immutable snapshot.",
+      "**Every rupee of procurement is traceable** from request to reconciled payment.",
+      "Fresh suppliers get a structural seat at the table — **rates stay honest** without anyone policing.",
+      "**4,200+ audit entries** and counting; disputes end at the immutable snapshot.",
     ],
     stack: ["React 19", "TypeScript", "Supabase", "Postgres", "Edge Functions", "Claude Vision", "jsPDF", "n8n", "WhatsApp API"],
     accent: "#6366F1",
@@ -152,9 +177,9 @@ export const caseStudies: CaseStudy[] = [
       "AI travel estimation combining live distance data with model reasoning.",
     ],
     impact: [
-      "Every rupee of field cash traces to an authorised, funded request.",
-      "Receipt verification went from manual review of everything to manual review of exceptions.",
-      "Approvers act in seconds from WhatsApp — in whichever language they reply.",
+      "Every rupee of field cash traces to an **authorised, funded request**.",
+      "Receipt verification went from manual review of everything to **manual review of exceptions**.",
+      "Approvers act **in seconds from WhatsApp** — in whichever language they reply.",
     ],
     stack: ["Node.js", "Express", "WebSockets", "Expo / React Native", "React", "Supabase", "Postgres", "Claude", "Google Maps APIs", "n8n"],
     accent: "#0891b2",
@@ -173,6 +198,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "100%", label: "RLS-enforced tables" },
       { value: "0", label: "backend servers" },
     ],
+    headline: { value: "100%", label: "RLS-enforced tables" },
     problem:
       "Labour payments are high-volume, low-literacy and fraud-prone. The field team needed something as simple as a camera; finance needed gates as strict as a bank.",
     built: [
@@ -190,8 +216,8 @@ export const caseStudies: CaseStudy[] = [
       "Designed from a PRD that was rewritten after verifying every assumption against the live database.",
     ],
     impact: [
-      "Every payment to every worker passes the same gates — no exceptions, no side-channels.",
-      "Field capture takes seconds; governance happens in the database, invisibly.",
+      "Every payment to every worker passes **the same gates** — no exceptions, no side-channels.",
+      "Field capture takes **seconds**; governance happens in the database, invisibly.",
     ],
     stack: ["React 18", "TypeScript", "Vite", "Tailwind", "Supabase", "Postgres Functions", "RLS", "Claude"],
     accent: "#9333ea",
@@ -210,6 +236,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "₹0", label: "maps/geo API cost" },
       { value: "100%", label: "candidate PII secured" },
     ],
+    headline: { value: "9", label: "AI-powered hiring stages" },
     problem:
       "Hiring ran on inboxes and gut feel; attendance ran on a Google Sheet. Both needed structure without adding recurring API costs.",
     built: [
@@ -228,8 +255,8 @@ export const caseStudies: CaseStudy[] = [
       "Offer letters generated as native documents from templates.",
     ],
     impact: [
-      "A 110-assertion end-to-end test pass against live infrastructure found and fixed 12 bugs — including a timezone bug silently scheduling every interview 5.5 hours off.",
-      "Hiring decisions carry AI-prepared context; attendance is verifiable without hardware or subscriptions.",
+      "A **110-assertion end-to-end test pass** against live infrastructure found and fixed **12 bugs** — including a timezone bug silently scheduling every interview 5.5 hours off.",
+      "Hiring decisions carry AI-prepared context; attendance is verifiable **without hardware or subscriptions**.",
     ],
     stack: ["React 18", "Vite", "Supabase", "Edge Functions", "OpenAI", "Leaflet / OSM", "n8n", "WhatsApp API"],
     accent: "#8b5cf6",
@@ -248,6 +275,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "9", label: "auto-created work stages" },
       { value: "₹1", label: "parity vs legacy Excel" },
     ],
+    headline: { value: "₹1", label: "parity vs legacy Excel" },
     problem:
       "Facade costing lived in a fragile Excel sheet only two people understood. Every estimate was slow, unversioned and impossible to audit.",
     built: [
@@ -266,8 +294,8 @@ export const caseStudies: CaseStudy[] = [
       "AI-assist for parsing tender documents and rate references into structured estimate inputs.",
     ],
     impact: [
-      "Estimates that took days now take minutes, with every version and approval on record.",
-      "Site execution and procurement flow from the same approved estimate — no re-typing, no drift.",
+      "Estimates that took **days now take minutes**, with every version and approval on record.",
+      "Site execution and procurement flow from the same approved estimate — **no re-typing, no drift**.",
     ],
     stack: ["React 19", "TypeScript", "Vite", "Tailwind", "Supabase", "Postgres", "Edge Functions", "Claude"],
     accent: "#0284c7",
@@ -312,9 +340,9 @@ export const caseStudies: CaseStudy[] = [
       "Where a person should decide, nothing auto-sends: company profiles and pitches open pre-filled in WhatsApp or email, and a human taps send.",
     ],
     impact: [
-      "Six lead sources feed one pipeline, and every deal still shows where it came from.",
-      "When a salesperson leaves, their book stays: each deal keeps its timeline, tasks and original source record.",
-      "Leadership reads the target, weighted pipeline and critical list from one dashboard instead of a private spreadsheet.",
+      "**Six lead sources feed one pipeline**, and every deal still shows where it came from.",
+      "When a salesperson leaves, **their book stays**: each deal keeps its timeline, tasks and original source record.",
+      "Leadership reads the target, weighted pipeline and critical list from **one dashboard** instead of a private spreadsheet.",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "Supabase", "Postgres RLS", "TanStack Query", "Zustand", "React Flow", "Tiptap", "Recharts", "Resend", "Claude", "WhatsApp Gateway", "Vercel Cron"],
     accent: "#d946ef",
@@ -333,6 +361,20 @@ export const caseStudies: CaseStudy[] = [
       { value: "41 → 509", label: "pages live" },
       { value: "496", label: "pages indexed by Google" },
     ],
+    headline: { value: "4.8×", label: "organic search clicks in 3 months" },
+    growth: {
+      title: "Three months, measured",
+      beforeLabel: "Sep",
+      afterLabel: "Dec",
+      metrics: [
+        { label: "Organic search clicks", window: "per 28 days", before: 309, after: 1490, multiple: "4.8×" },
+        { label: "Search impressions", window: "per 28 days", before: 13600, after: 179000, compact: true, multiple: "13×" },
+        { label: "Pages live", before: 41, after: 509, multiple: "12×" },
+        { label: "Active users", window: "per month", before: 1100, after: 3900, compact: true, multiple: "3.5×" },
+      ],
+      source:
+        "Google Search Console and GA4. Search figures compare the 28 days to late September with the 28 days to 10 December 2026.",
+    },
     problem:
       "The website was a 41-page brochure. Prerendering had broken on the host, so Google was served pages with their content missing; the contact form was silently discarding every enquiry; and the site drew about 300 search clicks a month at an average position of 19.",
     built: [
@@ -358,10 +400,10 @@ export const caseStudies: CaseStudy[] = [
       "Visits from AI assistants are tracked as their own channel in analytics: 158 sessions in the last 30 days, up 58%.",
     ],
     impact: [
-      "Organic clicks went from 309 to 1,490 per 28 days (4.8×), search impressions from 13.6K to 179K (13×) and average position from 19.2 to 14.1 — Search Console, 28 days to late September against 28 days to 10 December 2026.",
-      "Google has 496 pages indexed, up from a 41-page site.",
-      "Monthly active users grew from about 1.1K to 3.9K, and organic search sessions more than doubled to 2.1K a month.",
-      "Pages the engine created now rank on their own: a pump head calculator and a curtain-wall glossary entry are among the five most-clicked pages on the site.",
+      "Organic clicks went from 309 to **1,490 per 28 days (4.8×)**, search impressions from 13.6K to **179K (13×)** and average position from 19.2 to **14.1** — Search Console, 28 days to late September against 28 days to 10 December 2026.",
+      "Google has **496 pages indexed**, up from a 41-page site.",
+      "Monthly active users grew from about 1.1K to **3.9K (3.5×)**, and organic search sessions more than doubled to **2.1K a month**.",
+      "Pages the engine created now rank on their own: a pump head calculator and a curtain-wall glossary entry are among the **five most-clicked pages** on the site.",
     ],
     stack: ["Vite", "React", "TypeScript", "MDX", "Zod", "Tailwind", "shadcn/ui", "Vercel", "JSON-LD", "IndexNow", "Search Console", "GA4", "Ahrefs", "Claude"],
     accent: "#e11d48",
@@ -379,6 +421,7 @@ export const caseStudies: CaseStudy[] = [
       { value: "1×", label: "API cost per unique search" },
       { value: "0", label: "workflow changes for adoption" },
     ],
+    headline: { value: "1×", label: "API cost per unique search" },
     problem:
       "Finding vendors in new cities meant paid searches, repeated by whoever needed them, with raw results that still needed manual filtering.",
     built: [
@@ -392,7 +435,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     ai: [],
     impact: [
-      "Vendor discovery is instant and free after first search; scored results replace manual filtering.",
+      "Vendor discovery is **instant and free after first search**; scored results replace manual filtering.",
     ],
     stack: ["Python", "FastAPI", "httpx", "Supabase", "React", "Vite", "Docker", "Google Places API"],
     accent: "#0d9488",
@@ -424,8 +467,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     ai: [],
     impact: [
-      "The WhatsApp automation spine — approvals, reminders, dispatch across every system — runs on infrastructure the company owns.",
-      "Recurring vendor fees eliminated; internal automation is no longer metered per message.",
+      "The WhatsApp automation spine — approvals, reminders, dispatch across every system — runs on **infrastructure the company owns**.",
+      "**Recurring vendor fees eliminated**; internal automation is no longer metered per message.",
     ],
     stack: ["Node.js", "Baileys", "Vercel Serverless", "JavaScript", "WhatsApp"],
     accent: "#16a34a",
@@ -461,7 +504,7 @@ export const caseStudies: CaseStudy[] = [
       "Every extracted quantity is explainable: overlays show exactly which pixels produced which number.",
     ],
     impact: [
-      "Takeoffs that took an estimator hours become minutes, with quantities that can be audited line by line.",
+      "Takeoffs that took an estimator **hours become minutes**, with quantities that can be audited line by line.",
     ],
     stack: ["Python", "YOLOv8", "OpenCV", "Tesseract OCR"],
     accent: "#ea580c",

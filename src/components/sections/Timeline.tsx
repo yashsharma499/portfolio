@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experience } from "@/data/experience";
 import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
+import Emphasis from "@/components/Emphasis";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -76,7 +77,9 @@ export default function Timeline() {
                 {item.points.map((pt) => (
                   <li key={pt} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
                     <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
-                    {pt}
+                    <span>
+                      <Emphasis text={pt} />
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -1,6 +1,6 @@
 import Preloader from "@/components/Preloader";
 import Hero from "@/components/sections/Hero";
-import Impact from "@/components/sections/Impact";
+import Highlights from "@/components/sections/Highlights";
 import CompanyWork from "@/components/sections/CompanyWork";
 import VideoShowcase from "@/components/sections/VideoShowcase";
 import Automations from "@/components/sections/Automations";
@@ -16,7 +16,7 @@ export default function Home() {
     <>
       <Preloader />
       <Hero />
-      <Impact />
+      <Highlights />
       <CompanyWork />
       <VideoShowcase />
       <Automations />

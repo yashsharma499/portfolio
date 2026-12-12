@@ -7,6 +7,7 @@ import { marqueeSkills } from "@/data/skills";
 import SectionHeading from "@/components/SectionHeading";
 import SpotlightCard from "@/components/SpotlightCard";
 import Reveal from "@/components/Reveal";
+import Emphasis from "@/components/Emphasis";
 
 function Portrait() {
   return (
@@ -58,7 +59,9 @@ export default function About() {
         <div className="space-y-5">
           {profile.about.map((p, i) => (
             <Reveal key={i} delay={i * 0.08}>
-              <p className="leading-relaxed text-muted-foreground sm:text-lg">{p}</p>
+              <p className="leading-relaxed text-muted-foreground sm:text-lg">
+                <Emphasis text={p} />
+              </p>
             </Reveal>
           ))}
 
