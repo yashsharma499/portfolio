@@ -296,7 +296,7 @@ export const caseStudies: CaseStudy[] = [
       "The founder's sales engine brought in from spreadsheets: a Contact Universe kept apart from real leads (\"Add to pipeline\" graduates one contact at a time), a ₹20 Cr/month target dashboard with a weighted pipeline and critical list, and the founder's deals handed to a new owner with every next action turned into a dated task.",
       "A desk per source — Website Leads with reply time per enquiry and the form that captured it, an Architect Drive showing where each firm's conversation stopped, a sales-mailbox pipeline — plus a meetings log, a profiles & pitches library and a phone-first quick-action bar.",
       "A public, sector-segmented project showcase personalised per prospect: a rep shares the link, and the prospect opening it is logged on the lead's timeline.",
-      "Beyond the ERP: the company website grown from 41 to 169 live pages across 26 cities as an SEO + GEO content engine, with an audit and fix directives for AI-search visibility.",
+      "Beyond the ERP: the company website rebuilt as an SEO, AEO and GEO content engine, from 41 to 509 pages — covered in its own case study.",
     ],
     architecture: [
       "Lives in its own schema on the shared platform Postgres. RLS makes data readable only by an active ERP profile — not any platform login, not the anon key — and new sign-ups wait until an admin activates them.",
@@ -318,6 +318,53 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "Supabase", "Postgres RLS", "TanStack Query", "Zustand", "React Flow", "Tiptap", "Recharts", "Resend", "Claude", "WhatsApp Gateway", "Vercel Cron"],
     accent: "#d946ef",
+  },
+  {
+    slug: "website-seo-geo",
+    title: "Website — SEO, AEO & GEO",
+    short: "The company website rebuilt as a content engine for Google and AI search",
+    tag: "Growth · Search · AI Search",
+    solution: "Gets the company found — 4.8× the organic clicks and 13× the search impressions in three months",
+    summary:
+      "The company website rebuilt from a 41-page brochure into a 509-page content engine, made to rank in Google, be quoted in answer boxes and be cited by AI assistants. In three months organic clicks rose 4.8×, search impressions 13× and the average Google position moved from 19 to 14.",
+    stats: [
+      { value: "4.8×", label: "organic clicks in 28 days" },
+      { value: "13×", label: "search impressions" },
+      { value: "41 → 509", label: "pages live" },
+      { value: "496", label: "pages indexed by Google" },
+    ],
+    problem:
+      "The website was a 41-page brochure. Prerendering had broken on the host, so Google was served pages with their content missing; the contact form was silently discarding every enquiry; and the site drew about 300 search clicks a month at an average position of 19.",
+    built: [
+      "MDX content engine where a new page is one file, not five: fourteen collections — materials, glossary, guides, comparisons, calculators, industries, industrial estates and service sub-pages — with Zod-validated frontmatter, automatic routing and a sitemap built from real per-page dates.",
+      "33 planning and engineering calculators that work from the visitor's own inputs: the formula is shown, the assumptions are editable and the standard behind each default is cited.",
+      "Answer-first writing for AEO: every content page opens with a definition a search engine can lift, and the build rejects a page without one. Service and project pages carry FAQs and spec tables.",
+      "GEO for AI assistants: llms.txt generated from the content index on every build, a markdown copy of every content page, IndexNow pings on deploy, one Organization entity with a stable ID across the site, and every cited standard linked to its publisher.",
+      "Structured data across the site — breadcrumbs, FAQs, articles, image galleries, local business, job postings and video — with image and video sitemaps behind one sitemap index.",
+      "Technical SEO passes driven by Search Console and an Ahrefs audit: per-route prerendering restored, legacy 404s redirected, titles and descriptions cut to length, and every page linked from several others so crawlers reach it.",
+      "Page weight: main JavaScript bundle cut 26%, the homepage hero video from 16.8 MB to 4.8 MB, each deploy from 358 MB to 162 MB, and code loaded per page.",
+      "Lead capture fixed and measured: the contact form and cost estimator stopped losing enquiries, every page got WhatsApp, call and callback actions, and every lead records where it came from, with calls, form starts and calculator use counted as events.",
+      "A careers section that posts applications straight into the HR hiring pipeline, plus a written publishing guide and handover brief so a content intern could add pages in the same format.",
+    ],
+    architecture: [
+      "Kept the existing Vite + React app and gave it a prerender step that writes static HTML for every route, so search engines and AI crawlers get the full content without a framework rewrite.",
+      "The build is the reviewer: it fails if a sitemap URL would reach Google as a 404, if an image breaks its weight budget, or if a content page is missing its definition.",
+      "Risky collections are locked in code — cost and compliance pages cannot publish without a named reviewer, and a client-safety check blocks client names and rupee figures in design studies.",
+      "One content index feeds routing, the sitemaps, llms.txt and the markdown copies, so a page cannot exist in one and be missing from another.",
+    ],
+    ai: [
+      "Pages drafted with Claude against a written SEO, AEO and GEO style guide, sourced from published standards (IS, NBC, ECBC) that are named and linked on the page.",
+      "A GEO audit of how AI assistants see the site, turned into fix directives and shipped.",
+      "Visits from AI assistants are tracked as their own channel in analytics: 158 sessions in the last 30 days, up 58%.",
+    ],
+    impact: [
+      "Organic clicks went from 309 to 1,490 per 28 days (4.8×), search impressions from 13.6K to 179K (13×) and average position from 19.2 to 14.1 — Search Console, 28 days to late September against 28 days to 10 December 2026.",
+      "Google has 496 pages indexed, up from a 41-page site.",
+      "Monthly active users grew from about 1.1K to 3.9K, and organic search sessions more than doubled to 2.1K a month.",
+      "Pages the engine created now rank on their own: a pump head calculator and a curtain-wall glossary entry are among the five most-clicked pages on the site.",
+    ],
+    stack: ["Vite", "React", "TypeScript", "MDX", "Zod", "Tailwind", "shadcn/ui", "Vercel", "JSON-LD", "IndexNow", "Search Console", "GA4", "Ahrefs", "Claude"],
+    accent: "#e11d48",
   },
   {
     slug: "lead-scraper",

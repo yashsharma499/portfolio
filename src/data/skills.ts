@@ -47,7 +47,7 @@ export const skillGroups: SkillGroup[] = [
     key: "marketing",
     title: "Marketing & Design",
     blurb: "Growth work with the same engineering discipline.",
-    items: ["SEO", "GEO (AI-Search Optimization)", "Meta Ads", "Marketing Analytics", "Content Strategy", "Figma", "Canva"],
+    items: ["SEO", "AEO (Answer-Engine Optimization)", "GEO (AI-Search Optimization)", "Meta Ads", "Marketing Analytics", "Content Strategy", "Figma", "Canva"],
     size: "sm",
   },
   {
@@ -63,5 +63,5 @@ export const marqueeSkills = [
   "Next.js", "React", "TypeScript", "Python", "FastAPI", "LangGraph", "RAG", "MCP",
   "PostgreSQL", "Supabase", "Claude", "OpenAI", "Node.js", "Tailwind", "GSAP",
   "n8n", "Docker", "WebSockets", "MongoDB", "Pinecone", "Expo",
-  "LiveKit", "Whisper", "YOLOv8", "SEO", "GEO", "Meta Ads", "Figma",
+  "LiveKit", "Whisper", "YOLOv8", "SEO", "AEO", "GEO", "Meta Ads", "Figma",
 ];
