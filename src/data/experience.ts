@@ -25,22 +25,14 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    title: "Full Stack Engineer",
-    org: "Excellence Technologies Pvt. Ltd.",
-    type: "Internship",
-    period: "Dec 2025 — Feb 2026",
-    points: [
-      "Designed AI-powered backend systems: multi-agent workflows, RAG pipelines and secure database access platforms using FastAPI, LangGraph, PostgreSQL and Pinecone.",
-      "Implemented real-time APIs, LLM integrations and production-grade audit logging.",
-    ],
-  },
-  {
     title: "Web Development Intern",
     org: "Eternity Global Technology Solution LLP",
     type: "Apprenticeship",
     location: "Noida, Uttar Pradesh, India",
-    period: "Jul 2025 — Dec 2025",
+    period: "Mar 2025 — Feb 2026",
     points: [
+      "Designed AI-powered backend systems: multi-agent workflows, RAG pipelines and secure database access platforms using FastAPI, LangGraph, PostgreSQL and Pinecone.",
+      "Implemented real-time APIs, LLM integrations and production-grade audit logging.",
       "Developed a real-time MERN stack dashboard integrating the OpenAI API for live in-app updates.",
     ],
   },
